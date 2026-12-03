@@ -56,6 +56,12 @@ type Handler interface {
 	//
 	// GET /api/users/by-username/{username}
 	UsersControllerGetUserByUsername(ctx context.Context, params UsersControllerGetUserByUsernameParams) (UsersControllerGetUserByUsernameRes, error)
+	// UsersControllerResetUserTraffic implements UsersController_resetUserTraffic operation.
+	//
+	// Reset user traffic.
+	//
+	// POST /api/users/{userId}/actions/reset-traffic
+	UsersControllerResetUserTraffic(ctx context.Context, params UsersControllerResetUserTrafficParams) (UsersControllerResetUserTrafficRes, error)
 	// UsersControllerRevokeUserSubscription implements UsersController_revokeUserSubscription operation.
 	//
 	// Revoke user subscription.

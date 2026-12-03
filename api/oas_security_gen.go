@@ -43,6 +43,7 @@ var operationRolesAuthorization = map[string][]string{
 	UsersControllerEnableUserOperation:                     []string{},
 	UsersControllerGetUserByIdOperation:                    []string{},
 	UsersControllerGetUserByUsernameOperation:              []string{},
+	UsersControllerResetUserTrafficOperation:               []string{},
 	UsersControllerRevokeUserSubscriptionOperation:         []string{},
 	UsersControllerUpdateUserOperation:                     []string{},
 }

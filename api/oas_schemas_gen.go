@@ -2086,6 +2086,7 @@ func (*RemnawaveInternalServerErrorDto) usersControllerDisableUserRes()         
 func (*RemnawaveInternalServerErrorDto) usersControllerEnableUserRes()                     {}
 func (*RemnawaveInternalServerErrorDto) usersControllerGetUserByIdRes()                    {}
 func (*RemnawaveInternalServerErrorDto) usersControllerGetUserByUsernameRes()              {}
+func (*RemnawaveInternalServerErrorDto) usersControllerResetUserTrafficRes()               {}
 func (*RemnawaveInternalServerErrorDto) usersControllerRevokeUserSubscriptionRes()         {}
 func (*RemnawaveInternalServerErrorDto) usersControllerUpdateUserRes()                     {}
 
@@ -4859,6 +4860,7 @@ func (*RemnawaveNotFoundErrorDto) usersControllerDisableUserRes()               
 func (*RemnawaveNotFoundErrorDto) usersControllerEnableUserRes()                     {}
 func (*RemnawaveNotFoundErrorDto) usersControllerGetUserByIdRes()                    {}
 func (*RemnawaveNotFoundErrorDto) usersControllerGetUserByUsernameRes()              {}
+func (*RemnawaveNotFoundErrorDto) usersControllerResetUserTrafficRes()               {}
 func (*RemnawaveNotFoundErrorDto) usersControllerRevokeUserSubscriptionRes()         {}
 func (*RemnawaveNotFoundErrorDto) usersControllerUpdateUserRes()                     {}
 
@@ -5480,6 +5482,7 @@ func (*RwxUnifiedRemnawaveBadRequestErrorDto) usersControllerDisableUserRes()   
 func (*RwxUnifiedRemnawaveBadRequestErrorDto) usersControllerEnableUserRes()                     {}
 func (*RwxUnifiedRemnawaveBadRequestErrorDto) usersControllerGetUserByIdRes()                    {}
 func (*RwxUnifiedRemnawaveBadRequestErrorDto) usersControllerGetUserByUsernameRes()              {}
+func (*RwxUnifiedRemnawaveBadRequestErrorDto) usersControllerResetUserTrafficRes()               {}
 func (*RwxUnifiedRemnawaveBadRequestErrorDto) usersControllerRevokeUserSubscriptionRes()         {}
 func (*RwxUnifiedRemnawaveBadRequestErrorDto) usersControllerUpdateUserRes()                     {}
 
@@ -5811,6 +5814,7 @@ func (*UserResponseDto) usersControllerDisableUserRes()            {}
 func (*UserResponseDto) usersControllerEnableUserRes()             {}
 func (*UserResponseDto) usersControllerGetUserByIdRes()            {}
 func (*UserResponseDto) usersControllerGetUserByUsernameRes()      {}
+func (*UserResponseDto) usersControllerResetUserTrafficRes()       {}
 func (*UserResponseDto) usersControllerRevokeUserSubscriptionRes() {}
 func (*UserResponseDto) usersControllerUpdateUserRes()             {}
 

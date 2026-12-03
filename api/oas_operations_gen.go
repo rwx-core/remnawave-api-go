@@ -14,6 +14,7 @@ const (
 	UsersControllerEnableUserOperation                     OperationName = "UsersControllerEnableUser"
 	UsersControllerGetUserByIdOperation                    OperationName = "UsersControllerGetUserById"
 	UsersControllerGetUserByUsernameOperation              OperationName = "UsersControllerGetUserByUsername"
+	UsersControllerResetUserTrafficOperation               OperationName = "UsersControllerResetUserTraffic"
 	UsersControllerRevokeUserSubscriptionOperation         OperationName = "UsersControllerRevokeUserSubscription"
 	UsersControllerUpdateUserOperation                     OperationName = "UsersControllerUpdateUser"
 )

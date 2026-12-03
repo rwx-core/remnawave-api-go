@@ -35,6 +35,7 @@ OPERATIONS = {
     "/api/users/{userId}/actions/enable": {"post"},
     "/api/users/{userId}/actions/disable": {"post"},
     "/api/users/{userId}/actions/revoke": {"post"},  # rotate the link
+    "/api/users/{userId}/actions/reset-traffic": {"post"},  # monthly reset of the free plan line
     "/api/users/by-username/{username}": {"get"},  # idempotent creation
     # device hygiene
     "/api/hwid/devices/{userId}": {"get"},

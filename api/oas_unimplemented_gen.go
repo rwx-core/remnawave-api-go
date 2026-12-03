@@ -85,6 +85,15 @@ func (UnimplementedHandler) UsersControllerGetUserByUsername(ctx context.Context
 	return r, ht.ErrNotImplemented
 }
 
+// UsersControllerResetUserTraffic implements UsersController_resetUserTraffic operation.
+//
+// Reset user traffic.
+//
+// POST /api/users/{userId}/actions/reset-traffic
+func (UnimplementedHandler) UsersControllerResetUserTraffic(ctx context.Context, params UsersControllerResetUserTrafficParams) (r UsersControllerResetUserTrafficRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // UsersControllerRevokeUserSubscription implements UsersController_revokeUserSubscription operation.
 //
 // Revoke user subscription.

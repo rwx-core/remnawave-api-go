@@ -1,6 +1,6 @@
 # Panel version this client is generated from. The release tag matches it, so
 # `git tag` says which panel a checkout is meant to talk to.
-SPEC_VERSION := 3.4.5
+SPEC_VERSION := 3.4.11
 
 # Pinned: a different ogen release can produce different code from the same
 # specification, and `make check` would then report a diff that has nothing to

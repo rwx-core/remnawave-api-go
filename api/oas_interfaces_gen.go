@@ -33,6 +33,10 @@ type UsersControllerGetUserByUsernameRes interface {
 	usersControllerGetUserByUsernameRes()
 }
 
+type UsersControllerResetUserTrafficRes interface {
+	usersControllerResetUserTrafficRes()
+}
+
 type UsersControllerRevokeUserSubscriptionRes interface {
 	usersControllerRevokeUserSubscriptionRes()
 }

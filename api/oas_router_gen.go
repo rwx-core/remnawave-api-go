@@ -37,6 +37,9 @@ var (
 		"POST": "Authorization",
 	}
 	rn14AllowedHeaders = map[string]string{
+		"POST": "Authorization",
+	}
+	rn16AllowedHeaders = map[string]string{
 		"POST": "Authorization,Content-Type",
 	}
 )
@@ -353,31 +356,72 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 								return
 							}
 
-						case 'r': // Prefix: "revoke"
+						case 'r': // Prefix: "re"
 
-							if l := len("revoke"); len(elem) >= l && elem[0:l] == "revoke" {
+							if l := len("re"); len(elem) >= l && elem[0:l] == "re" {
 								elem = elem[l:]
 							} else {
 								break
 							}
 
 							if len(elem) == 0 {
-								// Leaf node.
-								switch r.Method {
-								case "POST":
-									s.handleUsersControllerRevokeUserSubscriptionRequest([1]string{
-										args[0],
-									}, elemIsEscaped, w, r)
-								default:
-									s.notAllowed(w, r, notAllowedParams{
-										allowedMethods: "POST",
-										allowedHeaders: rn14AllowedHeaders,
-										acceptPost:     "application/json",
-										acceptPatch:    "",
-									})
+								break
+							}
+							switch elem[0] {
+							case 's': // Prefix: "set-traffic"
+
+								if l := len("set-traffic"); len(elem) >= l && elem[0:l] == "set-traffic" {
+									elem = elem[l:]
+								} else {
+									break
 								}
 
-								return
+								if len(elem) == 0 {
+									// Leaf node.
+									switch r.Method {
+									case "POST":
+										s.handleUsersControllerResetUserTrafficRequest([1]string{
+											args[0],
+										}, elemIsEscaped, w, r)
+									default:
+										s.notAllowed(w, r, notAllowedParams{
+											allowedMethods: "POST",
+											allowedHeaders: rn14AllowedHeaders,
+											acceptPost:     "",
+											acceptPatch:    "",
+										})
+									}
+
+									return
+								}
+
+							case 'v': // Prefix: "voke"
+
+								if l := len("voke"); len(elem) >= l && elem[0:l] == "voke" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch r.Method {
+									case "POST":
+										s.handleUsersControllerRevokeUserSubscriptionRequest([1]string{
+											args[0],
+										}, elemIsEscaped, w, r)
+									default:
+										s.notAllowed(w, r, notAllowedParams{
+											allowedMethods: "POST",
+											allowedHeaders: rn16AllowedHeaders,
+											acceptPost:     "application/json",
+											acceptPatch:    "",
+										})
+									}
+
+									return
+								}
+
 							}
 
 						}
@@ -744,29 +788,68 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 								}
 							}
 
-						case 'r': // Prefix: "revoke"
+						case 'r': // Prefix: "re"
 
-							if l := len("revoke"); len(elem) >= l && elem[0:l] == "revoke" {
+							if l := len("re"); len(elem) >= l && elem[0:l] == "re" {
 								elem = elem[l:]
 							} else {
 								break
 							}
 
 							if len(elem) == 0 {
-								// Leaf node.
-								switch method {
-								case "POST":
-									r.name = UsersControllerRevokeUserSubscriptionOperation
-									r.summary = "Revoke user subscription"
-									r.operationID = "UsersController_revokeUserSubscription"
-									r.operationGroup = ""
-									r.pathPattern = "/api/users/{userId}/actions/revoke"
-									r.args = args
-									r.count = 1
-									return r, true
-								default:
-									return
+								break
+							}
+							switch elem[0] {
+							case 's': // Prefix: "set-traffic"
+
+								if l := len("set-traffic"); len(elem) >= l && elem[0:l] == "set-traffic" {
+									elem = elem[l:]
+								} else {
+									break
 								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch method {
+									case "POST":
+										r.name = UsersControllerResetUserTrafficOperation
+										r.summary = "Reset user traffic"
+										r.operationID = "UsersController_resetUserTraffic"
+										r.operationGroup = ""
+										r.pathPattern = "/api/users/{userId}/actions/reset-traffic"
+										r.args = args
+										r.count = 1
+										return r, true
+									default:
+										return
+									}
+								}
+
+							case 'v': // Prefix: "voke"
+
+								if l := len("voke"); len(elem) >= l && elem[0:l] == "voke" {
+									elem = elem[l:]
+								} else {
+									break
+								}
+
+								if len(elem) == 0 {
+									// Leaf node.
+									switch method {
+									case "POST":
+										r.name = UsersControllerRevokeUserSubscriptionOperation
+										r.summary = "Revoke user subscription"
+										r.operationID = "UsersController_revokeUserSubscription"
+										r.operationGroup = ""
+										r.pathPattern = "/api/users/{userId}/actions/revoke"
+										r.args = args
+										r.count = 1
+										return r, true
+									default:
+										return
+									}
+								}
+
 							}
 
 						}

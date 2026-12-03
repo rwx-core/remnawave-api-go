@@ -339,6 +339,71 @@ func decodeUsersControllerGetUserByUsernameParams(args [1]string, argsEscaped bo
 	return params, nil
 }
 
+// UsersControllerResetUserTrafficParams is parameters of UsersController_resetUserTraffic operation.
+type UsersControllerResetUserTrafficParams struct {
+	UserId int64
+}
+
+func unpackUsersControllerResetUserTrafficParams(packed middleware.Parameters) (params UsersControllerResetUserTrafficParams) {
+	{
+		key := middleware.ParameterKey{
+			Name: "userId",
+			In:   "path",
+		}
+		params.UserId = packed[key].(int64)
+	}
+	return params
+}
+
+func decodeUsersControllerResetUserTrafficParams(args [1]string, argsEscaped bool, r *http.Request) (params UsersControllerResetUserTrafficParams, _ error) {
+	// Decode path: userId.
+	if err := func() error {
+		param := args[0]
+		if argsEscaped {
+			unescaped, err := url.PathUnescape(args[0])
+			if err != nil {
+				return errors.Wrap(err, "unescape path")
+			}
+			param = unescaped
+		}
+		if len(param) > 0 {
+			d := uri.NewPathDecoder(uri.PathDecoderConfig{
+				Param:   "userId",
+				Value:   param,
+				Style:   uri.PathStyleSimple,
+				Explode: false,
+			})
+
+			if err := func() error {
+				val, err := d.DecodeValue()
+				if err != nil {
+					return err
+				}
+
+				c, err := conv.ToInt64(val)
+				if err != nil {
+					return err
+				}
+
+				params.UserId = c
+				return nil
+			}(); err != nil {
+				return err
+			}
+		} else {
+			return validate.ErrFieldRequired
+		}
+		return nil
+	}(); err != nil {
+		return params, &ogenerrors.DecodeParamError{
+			Name: "userId",
+			In:   "path",
+			Err:  err,
+		}
+	}
+	return params, nil
+}
+
 // UsersControllerRevokeUserSubscriptionParams is parameters of UsersController_revokeUserSubscription operation.
 type UsersControllerRevokeUserSubscriptionParams struct {
 	UserId int64

@@ -1,8 +1,8 @@
 {
  "openapi": "3.0.0",
  "info": {
-  "title": "Remnawave API v3.4.5",
-  "version": "3.4.5",
+  "title": "Remnawave API v3.4.11",
+  "version": "3.4.11",
   "description": "Trimmed specification: only the operations rwx-store calls. Union error bodies are omitted; see tools/trim-spec.py."
  },
  "servers": [],
@@ -418,6 +418,73 @@
     ]
    }
   },
+  "/api/users/{userId}/actions/reset-traffic": {
+   "post": {
+    "operationId": "UsersController_resetUserTraffic",
+    "parameters": [
+     {
+      "name": "userId",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "integer",
+       "format": "int64"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Operation successful",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UserResponseDto"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request / Validation error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RwxUnifiedRemnawaveBadRequestErrorDto"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Resource not found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RemnawaveNotFoundErrorDto"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Internal server error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RemnawaveInternalServerErrorDto"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "Authorization": []
+     }
+    ],
+    "summary": "Reset user traffic",
+    "tags": [
+     "Users Controller"
+    ]
+   }
+  },
   "/api/users/by-username/{username}": {
    "get": {
     "operationId": "UsersController_getUserByUsername",
@@ -780,14 +847,14 @@
       "nullable": true
      },
      "telegramId": {
-      "type": "number",
       "description": "Optional. Telegram user ID for notifications. Must be an integer.",
+      "type": "number",
       "nullable": true
      },
      "email": {
       "type": "string",
       "format": "email",
-      "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
       "description": "Optional. User email address. Must be a valid email format.",
       "nullable": true
      },
@@ -1705,7 +1772,7 @@
      "email": {
       "type": "string",
       "format": "email",
-      "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
       "nullable": true
      },
      "hwidDeviceLimit": {
@@ -1781,7 +1848,7 @@
        "email": {
         "type": "string",
         "format": "email",
-        "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
         "nullable": true
        },
        "description": {
